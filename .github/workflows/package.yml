@@ -21,6 +21,26 @@ jobs:
       - run: .venv/bin/python -m pip install ".[test]"
       - run: .venv/bin/python -m pytest -q
 
+  android:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+      - name: Assemble debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Keon-Android-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+
   windows:
     needs: tests
     runs-on: windows-latest
@@ -108,7 +128,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [windows, linux]
+    needs: [windows, linux, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -125,11 +145,20 @@ jobs:
         with:
           name: Wox-Linux-portable
           path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: Keon-Android-apk
+          path: release-assets
+      - name: Publish Android artifact name
+        shell: bash
+        run: cp release-assets/app-debug.apk release-assets/Keon-DemoPHO.apk
       - uses: softprops/action-gh-release@v2
         with:
-          name: Wox ${{ github.ref_name }}
+          name: Keon (DemoPHO) ${{ github.ref_name }}
           body: |
             Wox özel motor prototipi için Windows ve Linux masaüstü paketleri.
+
+            Keon (DemoPHO) Android debug APK’sı kullanıcı onaylı erişim prototipidir. Kendini otomatik kopyalayamaz veya yayamaz; maddi işlemler ve teşhis yapamaz. Her cihazda işletim sistemi izinleri ayrıca gösterilir.
 
             Bu sürüm `/dev/kvm` vCPU smoke testi, SeaBIOS firmware gölgelemesi, E820 belleği ve salt okunur ISO9660/ATAPI CD-ROM aygıtını içerir. Linux'ta depodaki test ISO'su BIOS'tan ATAPI aşamasına ulaşır; gerçek masaüstü konuğu ve kalan aygıt desteği henüz tamamlanmamıştır.
             Tam işletim sistemi ISO önyüklemesi bu sürümde çalışan bir konuk sistemi olarak sunulmaz.
@@ -139,5 +168,6 @@ jobs:
             release-assets/Wox.exe
             release-assets/Wox-x86_64.AppImage
             release-assets/Wox-Linux-x86_64.tar.gz
+            release-assets/Keon-DemoPHO.apk
           fail_on_unmatched_files: true
           make_latest: true

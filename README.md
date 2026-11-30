@@ -48,7 +48,7 @@ python -m pytest
 
 ## Yerel API
 
-Wox açıldığında API yalnızca bu bilgisayarda `127.0.0.1:8000` adresinde başlar. Belgeler `/docs`, OpenAPI 3.1 şeması `/openapi.json` adresindedir.
+Wox açıldığında API varsayılan olarak yalnızca bu bilgisayarda `127.0.0.1:8000` adresinde başlar. Belgeler `/docs`, OpenAPI 3.1 şeması `/openapi.json` adresindedir. Aynı yerel ağdaki cihazlardan erişmek için `WOX_API_HOST=0.0.0.0` ve güçlü bir `WOX_API_TOKEN` belirleyin; ağdan gelen `/health` dışındaki isteklerde `Authorization: Bearer <token>` başlığı gerekir. Token olmadan ağ arayüzüne bağlanma reddedilir. Windows PowerShell'de `$env:WOX_API_HOST="0.0.0.0"; $env:WOX_API_TOKEN="uzun-rastgele-token"`; Linux'ta `WOX_API_HOST=0.0.0.0 WOX_API_TOKEN="uzun-rastgele-token" python -m app.main` kullanabilirsiniz. İstemciler ana bilgisayarın yerel IP adresini ve `WOX_API_PORT` değerini kullanmalıdır. Ağ erişimini yalnızca güvendiğiniz özel ağlarda etkinleştirin; herkese açık internete açmayın.
 
 - `GET /health`
 - `GET /api/v1/engine` — motor yetenekleri ve sınırları
@@ -67,3 +67,23 @@ Windows ve Linux paketleri GitHub Actions’taki **Wox paketlerini oluştur** i�
 ISO indirmeleri uygulamanın **ISO arşivi** sekmesinden kullanıcı isteğiyle başlatılır. Ubuntu LTS ve Parrot indirmeleri resmî metadata üzerinden sürümü ve SHA özetini denetler; yeni dosya doğrulandıktan sonra eski sürüm silinir. Pardus ARM64 için resmî sanal makine ISO’su bulunmadığından kullanıcı kendi ARM64 imajını seçebilir. Lisanslı Windows ISO’su kullanıcı tarafından seçilir; Windows ISO’su uygulamayla dağıtılmaz. İndirilen ISO’lar kullanıcı veri klasöründe saklanır.
 
 ISO’lar şu an yalnızca indirilebilir ve saklanabilir; Wox Core bu prototipte henüz işletim sistemi ISO’su başlatamaz.
+
+## Mobil kullanıcı onaylı Keon prototipi
+
+Android APK ve iOS IPA kaynakları depoda bulunur:
+
+- `mobile/android/` — native Android uygulaması
+- `mobile/ios/` — SwiftUI iOS uygulaması
+
+Her yeni cihazda “Bana yardım et” ve “Hayır” seçenekli açık kullanıcı onayı gösterilir. Uygulama kendini otomatik kopyalayamaz, yükleyemez veya yayamaz; maddi işlemler ve teşhis yapamaz. Mesaj, telefon, Bluetooth, Wi-Fi, NFC, depolama, kamera, mikrofon ve ekran yetkileri yalnızca ilgili işletim sisteminin izin akışıyla alınabilir.
+
+Android debug APK’sı:
+
+```bash
+cd mobile/android
+./gradlew assembleDebug
+```
+
+Çıktı: `mobile/android/app/build/outputs/apk/debug/app-debug.apk`
+
+IPA: Linux ortamında imzasız IPA üretilemez. iOS kaynağı macOS’taki Xcode ile imzalanmalı; Apple Developer hesabı, Distribution sertifikası ve provisioning profile gerektirir. Kaynaklar paketlere çevrilmeden önce Apple ve App Store izinlerini ayrıca kontrol etmelidir.

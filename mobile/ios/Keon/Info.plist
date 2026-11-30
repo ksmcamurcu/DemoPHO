@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>Keon</string>
+    <key>CFBundleExecutable</key>
+    <string>Keon</string>
+    <key>CFBundleIdentifier</key>
+    <string>ai.demopho.keon</string>
+    <key>CFBundleName</key>
+    <string>Keon</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>NSCameraUsageDescription</key>
+    <string>Keon yalnızca kullanıcı onayından sonra kamera erişimi isteyebilir.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Keon yalnızca kullanıcı onayından sonra mikrofon erişimi isteyebilir.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Keon yalnızca kullanıcı onaylı yakın cihaz iletişimi için Bluetooth kullanabilir.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Keon yalnızca kullanıcı onaylı yakın cihaz iletişimi için yerel ağ kullanabilir.</string>
+    <key>NFCReaderUsageDescription</key>
+    <string>Keon yalnızca kullanıcı onaylı NFC işlemleri gerçekleştirebilir.</string>
+</dict>
+</plist>

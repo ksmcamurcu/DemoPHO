@@ -6,6 +6,65 @@ from app.main import create_app
 from app.schemas import WoxInstruction
 
 
+def test_api_host_is_loopback_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    import app.ui
+    from app.main import main
+
+    captured: dict[str, object] = {}
+    monkeypatch.delenv("WOX_API_HOST", raising=False)
+    monkeypatch.delenv("WOX_API_TOKEN", raising=False)
+    monkeypatch.setattr(
+        app.ui,
+        "run_desktop",
+        lambda application, **kwargs: captured.update(kwargs),
+    )
+
+    main()
+
+    assert captured["host"] == "127.0.0.1"
+
+
+def test_api_refuses_network_bind_without_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.main import main
+
+    monkeypatch.setenv("WOX_API_HOST", "0.0.0.0")
+    monkeypatch.delenv("WOX_API_TOKEN", raising=False)
+
+    with pytest.raises(RuntimeError, match="WOX_API_TOKEN"):
+        main()
+
+
+def test_api_host_can_be_configured_for_lan(monkeypatch: pytest.MonkeyPatch) -> None:
+    import app.ui as ui
+    from app.main import app, main
+
+    captured: dict[str, object] = {}
+    monkeypatch.setenv("WOX_API_HOST", "0.0.0.0")
+    monkeypatch.setenv("WOX_API_TOKEN", "test-token")
+    monkeypatch.setattr(
+        ui,
+        "run_desktop",
+        lambda application, **kwargs: captured.update(kwargs),
+    )
+
+    main()
+
+    assert captured["host"] == "0.0.0.0"
+    assert app.state.api_token == "test-token"
+
+
+def test_api_requires_token_when_configured() -> None:
+    client = TestClient(create_app(api_token="test-token"))
+
+    assert client.get("/health").status_code == 200
+    assert client.get("/api/v1/engine").status_code == 401
+    assert client.get(
+        "/api/v1/engine", headers={"Authorization": "Bearer test-token"}
+    ).status_code == 200
+
+
 @pytest.fixture
 def client() -> TestClient:
     return TestClient(create_app())
