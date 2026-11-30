@@ -41,6 +41,30 @@ jobs:
           name: Keon-Android-apk
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
 
+  ios:
+    needs: tests
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS app
+        shell: bash
+        run: |
+          mkdir -p dist
+          xcodebuild -project mobile/ios/Keon.xcodeproj \
+            -scheme Keon -configuration Release -sdk iphoneos \
+            -derivedDataPath mobile/ios/build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+          APP_PATH=$(find mobile/ios/build -type d -name 'Keon.app' -print -quit)
+          test -n "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/Keon.app
+          zip -qry dist/Keon-DemoPHO-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Keon-iOS-IPA
+          path: dist/Keon-DemoPHO-unsigned.ipa
+
   windows:
     needs: tests
     runs-on: windows-latest
@@ -128,7 +152,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [windows, linux, android]
+    needs: [windows, linux, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -149,6 +173,10 @@ jobs:
         with:
           name: Keon-Android-apk
           path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: Keon-iOS-IPA
+          path: release-assets
       - name: Publish Android artifact name
         shell: bash
         run: cp release-assets/app-debug.apk release-assets/Keon-DemoPHO.apk
@@ -159,6 +187,7 @@ jobs:
             Wox özel motor prototipi için Windows ve Linux masaüstü paketleri.
 
             Keon (DemoPHO) Android debug APK’sı kullanıcı onaylı erişim prototipidir. Kendini otomatik kopyalayamaz veya yayamaz; maddi işlemler ve teşhis yapamaz. Her cihazda işletim sistemi izinleri ayrıca gösterilir.
+            Keon DemoPHO sohbeti Windows, Linux, Android, iOS ve diğer platformlar için yazılım veya işletim sistemi taslağı hazırlayabilir; kullanıcı kodunu çalıştırmaz veya otomatik paketleme/yayımlama yapmaz.
 
             Bu sürüm `/dev/kvm` vCPU smoke testi, SeaBIOS firmware gölgelemesi, E820 belleği ve salt okunur ISO9660/ATAPI CD-ROM aygıtını içerir. Linux'ta depodaki test ISO'su BIOS'tan ATAPI aşamasına ulaşır; gerçek masaüstü konuğu ve kalan aygıt desteği henüz tamamlanmamıştır.
             Tam işletim sistemi ISO önyüklemesi bu sürümde çalışan bir konuk sistemi olarak sunulmaz.
@@ -169,5 +198,6 @@ jobs:
             release-assets/Wox-x86_64.AppImage
             release-assets/Wox-Linux-x86_64.tar.gz
             release-assets/Keon-DemoPHO.apk
+            release-assets/Keon-DemoPHO-unsigned.ipa
           fail_on_unmatched_files: true
           make_latest: true

@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct PermissionConsentView: View {
-    @State private var showConsent = true
-    @State private var activated = false
+    @State private var request = ""
+    @State private var response = "Merhaba! Keon ile konuşmaya hazırım."
 
     var body: some View {
         NavigationStack {
@@ -11,50 +11,48 @@ struct PermissionConsentView: View {
                     .font(.title.bold())
 
                 Text("""
-                Keon’u etkinleştirmek için yalnızca aşağıdaki erişimleri açıkça seçebilirsiniz:
+                Windows, Linux, Android, iOS ve gelecekteki cihazlar için yazılım,
+                uygulama veya işletim sistemi taslağı hazırlayabilirim.
 
-                • Kullanıcı tarafından seçilen depolama içeriği
-                • Kamera ve mikrofon
-                • Bildirimler
-                • Bluetooth, Wi-Fi ve NFC
-                • Ekran görünümü veya kontrolü yalnızca iOS izin ekranıyla
-
-                Keon kendini cihazlara gizlice yükleyemez veya yayamaz.
-                Maddi işlemler, teşhis ve gizli veri toplama yapamaz.
-                Mesaj veya telefon işlemleri yalnızca iOS paylaşım onayıyla yapılır.
+                Bu prototip dış AI anahtarı gerektirmez, kullanıcı kodunu çalıştırmaz,
+                cihaza otomatik yükleme veya dağıtım yapmaz.
                 """)
                 .multilineTextAlignment(.leading)
                 .padding()
 
-                Button("Bana yardım et") {
-                    showConsent = true
+                Text(response)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                TextField("Örneğin: iOS için not uygulaması taslağı oluştur", text: $request)
+                    .textFieldStyle(.roundedBorder)
+
+                Button("Demopho’ya sor") {
+                    response = demophoReply(request)
                 }
                 .buttonStyle(.borderedProminent)
-
-                Button("Hayır") {
-                    activated = false
-                    exit(0)
-                }
-                .buttonStyle(.bordered)
-
-                if activated {
-                    Text("Keon hazır")
-                        .foregroundStyle(.green)
-                }
             }
             .padding()
-            .confirmationDialog(
-                "Keon’a açıkça seçtiğiniz yetkileri vermek ve gizlilik bildirimini kabul ediyor musunuz?",
-                isPresented: $showConsent,
-                titleVisibility: .visible
-            ) {
-                Button("Evet") {
-                    activated = true
-                }
-                Button("Hayır", role: .cancel) {
-                    activated = false
-                }
-            }
         }
+    }
+
+    private func demophoReply(_ request: String) -> String {
+        if request.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "Bir istek yaz."
+        }
+
+        let platforms = ["Windows", "Linux", "Android", "iOS"].filter {
+            request.localizedCaseInsensitiveContains($0)
+        }
+        let platformText = platforms.isEmpty ? "çoklu platform" : platforms.joined(separator: ", ")
+        return """
+        Hedef: \(platformText)
+
+        1. Gereksinimleri ve hedef cihazları listele.
+        2. İzinleri ve güvenlik sınırlarını belirle.
+        3. Modüler proje yapısı ve test planı oluştur.
+        4. Kullanıcı onayıyla dış paketleme ve imzalama için hazırla.
+
+        Bu prototip kodu çalıştırmaz, cihaza erişmez veya yayımlama yapmaz.
+        """
     }
 }

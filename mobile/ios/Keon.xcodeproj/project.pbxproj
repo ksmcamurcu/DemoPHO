@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		13B07F961A680F5B00A75B9A /* Keon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Keon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FAF1A680F5B00A75B9A /* KeonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeonApp.swift; sourceTree = "<group>"; };
+		13B07FB01A680F5B00A75B9A /* PermissionConsentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionConsentView.swift; sourceTree = "<group>"; };
+		13B07FB11A680F5B00A75B9A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		13B07FC11A68108700A75B9A /* Keon */ = {
+			isa = PBXGroup;
+			children = (
+				13B07FAF1A680F5B00A75B9A /* KeonApp.swift */,
+				13B07FB01A680F5B00A75B9A /* PermissionConsentView.swift */,
+				13B07FB11A680F5B00A75B9A /* Info.plist */,
+			);
+			path = Keon;
+			sourceTree = "<group>";
+		};
+		13B07FC21A68108700A75B9A /* Products */ = {
+			isa = PBXGroup;
+			children = (13B07F961A680F5B00A75B9A /* Keon.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		13B07FC31A68108700A75B9A /* MainGroup */ = {isa = PBXGroup; children = (13B07FC11A68108700A75B9A /* Keon */, 13B07FC21A68108700A75B9A /* Products */); sourceTree = "<group>"; };
+		13B07FA41A680F5B00A75B9A /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (13B07FD11A680F5B00A75B9A /* KeonApp.swift in Sources */, 13B07FD21A680F5B00A75B9A /* PermissionConsentView.swift in Sources */); runOnlyForDeploymentPostprocessing = 0; };
+		13B07FD11A680F5B00A75B9A /* KeonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FAF1A680F5B00A75B9A /* KeonApp.swift */; };
+		13B07FD21A680F5B00A75B9A /* PermissionConsentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A680F5B00A75B9A /* PermissionConsentView.swift */; };
+		13B07FE01A680F5B00A75B9A /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		13B07F821A680F5B00A75B9A /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		13B07FC51A68108700A75B9A /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = NO; CODE_SIGN_IDENTITY = ""; CURRENT_PROJECT_VERSION = 1; INFOPLIST_FILE = Keon/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = ai.demopho.keon; PRODUCT_NAME = Keon; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		13B07FC61A68108700A75B9A /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = NO; CODE_SIGN_IDENTITY = ""; CURRENT_PROJECT_VERSION = 1; INFOPLIST_FILE = Keon/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = ai.demopho.keon; PRODUCT_NAME = Keon; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		13B07FC71A68108700A75B9A /* Debug */ = {isa = XCConfigurationList; buildConfigurations = (13B07FC51A68108700A75B9A /* Debug */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		13B07FC81A68108700A75B9A /* Release */ = {isa = XCConfigurationList; buildConfigurations = (13B07FC61A68108700A75B9A /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		13B07FBC1A68108700A75B9A /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; }; name = Debug; };
+		13B07FBD1A68108700A75B9A /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; }; name = Release; };
+		13B07FC91A68108700A75B9A /* Project */ = {isa = XCConfigurationList; buildConfigurations = (13B07FBC1A68108700A75B9A /* Project Debug */, 13B07FBD1A68108700A75B9A /* Project Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		13B07F8C1A680F5B00A75B9A /* NativeTarget */ = {isa = PBXNativeTarget; buildConfigurationList = 13B07FC71A68108700A75B9A /* Debug */; buildPhases = (13B07FA41A680F5B00A75B9A /* Sources */, 13B07F821A680F5B00A75B9A /* Frameworks */, 13B07FE01A680F5B00A75B9A /* Resources */); buildRules = (); dependencies = (); name = Keon; productName = Keon; productReference = 13B07F961A680F5B00A75B9A /* Keon.app */; productType = "com.apple.product-type.application"; };
+		13B07FCE1A680F5B00A75B9A /* Project */ = {isa = PBXProject; buildConfigurationList = 13B07FC91A68108700A75B9A /* Project */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 13B07FC31A68108700A75B9A /* MainGroup */; productRefGroup = 13B07FC21A68108700A75B9A /* Products */; projectDirPath = ""; projectRoot = ""; targets = (13B07F8C1A680F5B00A75B9A /* NativeTarget */,); };
+	};
+	rootObject = 13B07FCE1A680F5B00A75B9A /* Project */;
+}

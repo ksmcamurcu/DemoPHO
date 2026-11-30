@@ -87,3 +87,5 @@ cd mobile/android
 Çıktı: `mobile/android/app/build/outputs/apk/debug/app-debug.apk`
 
 IPA: Linux ortamında imzasız IPA üretilemez. iOS kaynağı macOS’taki Xcode ile imzalanmalı; Apple Developer hesabı, Distribution sertifikası ve provisioning profile gerektirir. Kaynaklar paketlere çevrilmeden önce Apple ve App Store izinlerini ayrıca kontrol etmelidir.
+
+Sürüm akışı iOS kaynağını macOS/Xcode üzerinde derler ve imzasız `Keon-DemoPHO-unsigned.ipa` olarak release’a ekleyebilir. Gerçek iPhone kurulumunda veya App Store dağıtımında Apple Developer imzası ve profili gereklidir.

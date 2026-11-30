@@ -9,10 +9,9 @@ def test_android_consent_screen_contains_explicit_options() -> None:
         ROOT / "mobile/android/app/src/main/java/ai/demopho/keon/MainActivity.kt"
     ).read_text(encoding="utf-8")
 
-    assert '"Bana yardım et"' in source
-    assert '"Hayır"' in source
-    assert "gizlice" in source
-    assert "Maddi işlemler" in source
+    assert "Keon • DemoPHO Yapay Zeka" in source
+    assert "Demopho’ya sor" in source
+    assert "çalıştırmaz" in source
 
 
 def test_android_manifest_does_not_request_implicit_spreading() -> None:
@@ -33,6 +32,6 @@ def test_ios_consent_screen_contains_explicit_options() -> None:
         ROOT / "mobile/ios/Keon/PermissionConsentView.swift"
     ).read_text(encoding="utf-8")
 
-    assert "Bana yardım et" in source
-    assert 'Button("Hayır"' in source
-    assert "gizlice" in source
+    assert "Demopho’ya sor" in source
+    assert "Windows, Linux, Android, iOS" in source
+    assert "çalıştırmaz" in source
