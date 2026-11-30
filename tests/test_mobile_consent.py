@@ -9,7 +9,7 @@ def test_android_consent_screen_contains_explicit_options() -> None:
         ROOT / "mobile/android/app/src/main/java/ai/demopho/keon/MainActivity.kt"
     ).read_text(encoding="utf-8")
 
-    assert "Keon • DemoPHO Yapay Zeka" in source
+    assert "KeonXAI • DemoPHO Yapay Zeka" in source
     assert "Demopho’ya sor" in source
     assert "çalıştırmaz" in source
 

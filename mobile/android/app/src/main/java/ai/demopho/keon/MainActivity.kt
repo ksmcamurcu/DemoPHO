@@ -1,4 +1,4 @@
-package ai.demopho.keon
+package com.keon.ai.x.dark
 
 import android.os.Bundle
 import android.view.Gravity
@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            text = "Keon • DemoPHO Yapay Zeka"
+            text = "KeonXAI • DemoPHO Yapay Zeka"
             textSize = 24f
         }
 

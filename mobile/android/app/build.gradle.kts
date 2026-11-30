@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "ai.demopho.keon"
+    namespace = "com.keon.ai.x.dark"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ai.demopho.keon"
+        applicationId = "com.keon.ai.x.dark"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

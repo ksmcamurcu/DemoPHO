@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>Keon</string>
+    <string>KeonXAI</string>
     <key>CFBundleExecutable</key>
-    <string>Keon</string>
+    <string>KeonXAI</string>
     <key>CFBundleIdentifier</key>
-    <string>ai.demopho.keon</string>
+    <string>com.keon.ai.x.dark</string>
     <key>CFBundleName</key>
-    <string>Keon</string>
+    <string>KeonXAI</string>
     <key>CFBundleShortVersionString</key>
     <string>0.1.0</string>
     <key>CFBundleVersion</key>

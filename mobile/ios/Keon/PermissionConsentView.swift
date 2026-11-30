@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PermissionConsentView: View {
     @State private var request = ""
-    @State private var response = "Merhaba! Keon ile konuşmaya hazırım."
+    @State private var response = "Merhaba! KeonXAI ile konuşmaya hazırım."
 
     var body: some View {
         NavigationStack {

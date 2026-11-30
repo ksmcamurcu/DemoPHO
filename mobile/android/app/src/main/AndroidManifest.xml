@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:allowBackup="false"
-        android:label="Keon"
+        android:label="KeonXAI"
         android:supportsRtl="true"
         android:theme="@style/Theme.Keon">
         <activity
