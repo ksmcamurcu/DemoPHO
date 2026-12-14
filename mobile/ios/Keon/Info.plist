@@ -16,15 +16,5 @@
     <string>1</string>
     <key>UILaunchScreen</key>
     <dict/>
-    <key>NSCameraUsageDescription</key>
-    <string>Keon yalnızca kullanıcı onayından sonra kamera erişimi isteyebilir.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Keon yalnızca kullanıcı onayından sonra mikrofon erişimi isteyebilir.</string>
-    <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Keon yalnızca kullanıcı onaylı yakın cihaz iletişimi için Bluetooth kullanabilir.</string>
-    <key>NSLocalNetworkUsageDescription</key>
-    <string>Keon yalnızca kullanıcı onaylı yakın cihaz iletişimi için yerel ağ kullanabilir.</string>
-    <key>NFCReaderUsageDescription</key>
-    <string>Keon yalnızca kullanıcı onaylı NFC işlemleri gerçekleştirebilir.</string>
 </dict>
 </plist>

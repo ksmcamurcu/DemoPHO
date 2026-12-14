@@ -5,8 +5,9 @@ import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from app.ai import OpenAICompatibleProvider
 from app.iso_manager import IsoManager
-from app.routers import engine, isos
+from app.routers import chat, engine, isos
 
 
 def create_app(
@@ -19,8 +20,10 @@ def create_app(
     )
     application.state.iso_manager = iso_manager or IsoManager()
     application.state.api_token = api_token
+    application.state.ai_provider = OpenAICompatibleProvider.from_env()
     application.include_router(engine.router, prefix="/api/v1")
     application.include_router(isos.router, prefix="/api/v1")
+    application.include_router(chat.router, prefix="/api/v1")
 
     @application.middleware("http")
     async def require_api_token(request: Request, call_next):

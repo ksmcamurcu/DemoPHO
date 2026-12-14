@@ -10,8 +10,9 @@ def test_android_consent_screen_contains_explicit_options() -> None:
     ).read_text(encoding="utf-8")
 
     assert "KeonXAI • DemoPHO Yapay Zeka" in source
-    assert "Demopho’ya sor" in source
-    assert "çalıştırmaz" in source
+    assert "DemoPHO’ya sor" in source
+    assert "DemophoReply" not in source
+    assert "sendChat" in source
 
 
 def test_android_manifest_does_not_request_implicit_spreading() -> None:
@@ -32,9 +33,9 @@ def test_ios_consent_screen_contains_explicit_options() -> None:
         ROOT / "mobile/ios/Keon/PermissionConsentView.swift"
     ).read_text(encoding="utf-8")
 
-    assert "Demopho’ya sor" in source
-    assert "Windows, Linux, Android, iOS" in source
-    assert "çalıştırmaz" in source
+    assert "DemoPHO’ya sor" in source
+    assert "Windows, Linux, Android ve iOS" in source
+    assert "çalıştırılmaz" in source
 
 
 def test_mobile_app_uses_requested_identity() -> None:

@@ -188,6 +188,7 @@ jobs:
 
             KeonXAI (DemoPHO) Android debug APK’sı kullanıcı onaylı erişim prototipidir. Kendini otomatik kopyalayamaz veya yayamaz; maddi işlemler ve teşhis yapamaz. Her cihazda işletim sistemi izinleri ayrıca gösterilir.
             Keon DemoPHO sohbeti Windows, Linux, Android, iOS ve diğer platformlar için yazılım veya işletim sistemi taslağı hazırlayabilir; kullanıcı kodunu çalıştırmaz veya otomatik paketleme/yayımlama yapmaz.
+            Gerçek AI yanıtları için HTTPS uyumlu model sağlayıcısını API sunucusunda yapılandırın (`WOX_AI_BASE_URL`, `WOX_AI_API_KEY`, `WOX_AI_MODEL`). Anahtar mobil pakete eklenmez; sağlayıcı ayarı yoksa API açıkça hata verir.
 
             Bu sürüm `/dev/kvm` vCPU smoke testi, SeaBIOS firmware gölgelemesi, E820 belleği ve salt okunur ISO9660/ATAPI CD-ROM aygıtını içerir. Linux'ta depodaki test ISO'su BIOS'tan ATAPI aşamasına ulaşır; gerçek masaüstü konuğu ve kalan aygıt desteği henüz tamamlanmamıştır.
             Tam işletim sistemi ISO önyüklemesi bu sürümde çalışan bir konuk sistemi olarak sunulmaz.

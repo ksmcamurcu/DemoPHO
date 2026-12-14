@@ -1,58 +1,139 @@
+import Foundation
 import SwiftUI
 
+private struct ChatMessage: Codable {
+    let role: String
+    let content: String
+}
+
+private struct ChatRequest: Encodable {
+    let messages: [ChatMessage]
+}
+
+private struct ChatResponse: Decodable {
+    let reply: String
+}
+
+private struct ChatError: Decodable {
+    let detail: String
+}
+
 struct PermissionConsentView: View {
-    @State private var request = ""
-    @State private var response = "Merhaba! KeonXAI ile konuşmaya hazırım."
+    @State private var serverURL = ""
+    @State private var apiToken = ""
+    @State private var prompt = ""
+    @State private var response = "HTTPS DemoPHO API adresini girerek sohbeti başlat."
+    @State private var messages: [ChatMessage] = []
+    @State private var isSending = false
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Text("Bana yardım et")
+            VStack(spacing: 16) {
+                Text("KeonXAI • DemoPHO")
                     .font(.title.bold())
 
                 Text("""
-                Windows, Linux, Android, iOS ve gelecekteki cihazlar için yazılım,
-                uygulama veya işletim sistemi taslağı hazırlayabilirim.
-
-                Bu prototip dış AI anahtarı gerektirmez, kullanıcı kodunu çalıştırmaz,
-                cihaza otomatik yükleme veya dağıtım yapmaz.
+                HTTPS DemoPHO API adresini gir. AI sağlayıcı anahtarı sunucu yapılandırmasında saklanır.
+                Windows, Linux, Android ve iOS için yazılım taslağı/kod önerisi alabilirsin.
+                Üretilen kod otomatik çalıştırılmaz veya cihazlara yüklenmez.
                 """)
                 .multilineTextAlignment(.leading)
-                .padding()
 
-                Text(response)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                TextField("https://sunucu-adresi", text: $serverURL)
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.URL)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
 
-                TextField("Örneğin: iOS için not uygulaması taslağı oluştur", text: $request)
+                SecureField("API erişim tokeni (isteğe bağlı)", text: $apiToken)
                     .textFieldStyle(.roundedBorder)
 
-                Button("Demopho’ya sor") {
-                    response = demophoReply(request)
+                ScrollView {
+                    Text(response)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(maxHeight: .infinity)
+
+                TextField("Mesajını yaz", text: $prompt, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .lineLimit(1...4)
+
+                Button(isSending ? "DemoPHO yanıtlıyor…" : "DemoPHO’ya sor") {
+                    Task { await sendMessage() }
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(isSending)
             }
             .padding()
         }
     }
 
-    private func demophoReply(_ request: String) -> String {
-        if request.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Bir istek yaz."
+    @MainActor
+    private func sendMessage() async {
+        let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else {
+            response = "Bir mesaj yaz."
+            return
+        }
+        guard let base = URL(string: serverURL.trimmingCharacters(in: .whitespacesAndNewlines)),
+              base.scheme?.lowercased() == "https",
+              base.host != nil else {
+            response = "Güvenli bağlantı için geçerli bir HTTPS API adresi gerekli."
+            return
         }
 
-        let platforms = ["Windows", "Linux", "Android", "iOS"].filter {
-            request.localizedCaseInsensitiveContains($0)
+        prompt = ""
+        messages.append(ChatMessage(role: "user", content: text))
+        if messages.count > 30 {
+            messages.removeFirst(messages.count - 30)
         }
-        let platformText = platforms.isEmpty ? "çoklu platform" : platforms.joined(separator: ", ")
-        return """
-        Hedef: \(platformText)
+        let outgoingMessages = messages
+        isSending = true
+        response = "DemoPHO yanıtlıyor…"
+        defer { isSending = false }
 
-        1. Gereksinimleri ve hedef cihazları listele.
-        2. İzinleri ve güvenlik sınırlarını belirle.
-        3. Modüler proje yapısı ve test planı oluştur.
-        4. Kullanıcı onayıyla dış paketleme ve imzalama için hazırla.
+        do {
+            let endpoint = base.appending(path: "api/v1/chat")
+            var request = URLRequest(url: endpoint)
+            request.httpMethod = "POST"
+            request.timeoutInterval = 60
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            let token = apiToken.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !token.isEmpty {
+                request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            }
+            request.httpBody = try JSONEncoder().encode(ChatRequest(messages: outgoingMessages))
 
-        Bu prototip kodu çalıştırmaz, cihaza erişmez veya yayımlama yapmaz.
-        """
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let httpResponse = response as? HTTPURLResponse else {
+                throw ChatClientError.invalidResponse
+            }
+            guard (200...299).contains(httpResponse.statusCode) else {
+                let apiError = try? JSONDecoder().decode(ChatError.self, from: data)
+                throw ChatClientError.server(
+                    apiError?.detail ?? "API isteği başarısız oldu (\(httpResponse.statusCode))."
+                )
+            }
+            let chatResponse = try JSONDecoder().decode(ChatResponse.self, from: data)
+            messages.append(ChatMessage(role: "assistant", content: chatResponse.reply))
+            response = chatResponse.reply
+        } catch {
+            messages.removeLast()
+            response = error.localizedDescription
+        }
+    }
+}
+
+private enum ChatClientError: LocalizedError {
+    case invalidResponse
+    case server(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .invalidResponse:
+            return "DemoPHO API geçersiz yanıt verdi."
+        case .server(let message):
+            return message
+        }
     }
 }

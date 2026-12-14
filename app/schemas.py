@@ -69,3 +69,22 @@ class KvmSmokeResponse(ApiModel):
     mode: str
     serial_output: str
     halted: bool
+
+
+class ChatMessage(ApiModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=12_000)
+
+
+class ChatRequest(ApiModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=30)
+
+    @model_validator(mode="after")
+    def require_user_last(self) -> "ChatRequest":
+        if self.messages[-1].role != "user":
+            raise ValueError("Son mesaj kullanıcı mesajı olmalıdır.")
+        return self
+
+
+class ChatResponse(ApiModel):
+    reply: str

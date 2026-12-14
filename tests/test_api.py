@@ -65,6 +65,53 @@ def test_api_requires_token_when_configured() -> None:
     ).status_code == 200
 
 
+def test_chat_returns_clear_error_when_ai_provider_is_not_configured(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    for name in ("WOX_AI_BASE_URL", "WOX_AI_API_KEY", "WOX_AI_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    client = TestClient(create_app())
+
+    response = client.post(
+        "/api/v1/chat",
+        json={"messages": [{"role": "user", "content": "Windows için not uygulaması"}]},
+    )
+
+    assert response.status_code == 503
+    assert "WOX_AI_API_KEY" in response.json()["detail"]
+
+
+def test_chat_uses_configured_provider_without_executing_generated_code(
+    client: TestClient,
+) -> None:
+    class FakeProvider:
+        def complete(self, messages: list) -> str:
+            assert messages[-1].content == "Linux için bir shell taslağı yaz"
+            return "İşte inceleyebileceğin bir kod taslağı."
+
+    client.app.state.ai_provider = FakeProvider()
+    response = client.post(
+        "/api/v1/chat",
+        json={
+            "messages": [
+                {"role": "user", "content": "Linux için bir shell taslağı yaz"}
+            ]
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"reply": "İşte inceleyebileceğin bir kod taslağı."}
+
+
+def test_chat_rejects_assistant_as_last_message(client: TestClient) -> None:
+    response = client.post(
+        "/api/v1/chat",
+        json={"messages": [{"role": "assistant", "content": "Cevap"}]},
+    )
+
+    assert response.status_code == 422
+
+
 @pytest.fixture
 def client() -> TestClient:
     return TestClient(create_app())
