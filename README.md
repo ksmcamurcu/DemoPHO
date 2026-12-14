@@ -75,6 +75,8 @@ Android APK ve iOS IPA kaynakları depoda bulunur:
 - `mobile/android/` — native Android uygulaması
 - `mobile/ios/` — SwiftUI iOS uygulaması
 
+Mobil uygulama adı `KeonXAI`, Android `applicationId` ve iOS bundle ID `com.keon.ai.x.dark` olarak ayarlanmıştır.
+
 Her yeni cihazda “Bana yardım et” ve “Hayır” seçenekli açık kullanıcı onayı gösterilir. Uygulama kendini otomatik kopyalayamaz, yükleyemez veya yayamaz; maddi işlemler ve teşhis yapamaz. Mesaj, telefon, Bluetooth, Wi-Fi, NFC, depolama, kamera, mikrofon ve ekran yetkileri yalnızca ilgili işletim sisteminin izin akışıyla alınabilir.
 
 Android debug APK’sı:
@@ -88,4 +90,4 @@ cd mobile/android
 
 IPA: Linux ortamında imzasız IPA üretilemez. iOS kaynağı macOS’taki Xcode ile imzalanmalı; Apple Developer hesabı, Distribution sertifikası ve provisioning profile gerektirir. Kaynaklar paketlere çevrilmeden önce Apple ve App Store izinlerini ayrıca kontrol etmelidir.
 
-Sürüm akışı iOS kaynağını macOS/Xcode üzerinde derler ve imzasız `Keon-DemoPHO-unsigned.ipa` olarak release’a ekleyebilir. Gerçek iPhone kurulumunda veya App Store dağıtımında Apple Developer imzası ve profili gereklidir.
+Sürüm akışı iOS kaynağını macOS/Xcode üzerinde derler ve imzasız `KeonXAI-DemoPHO-unsigned.ipa` olarak release’a ekler. Gerçek iPhone kurulumunda veya App Store dağıtımında Apple Developer imzası ve profili gereklidir.

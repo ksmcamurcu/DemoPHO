@@ -35,3 +35,17 @@ def test_ios_consent_screen_contains_explicit_options() -> None:
     assert "Demopho’ya sor" in source
     assert "Windows, Linux, Android, iOS" in source
     assert "çalıştırmaz" in source
+
+
+def test_mobile_app_uses_requested_identity() -> None:
+    android = (ROOT / "mobile/android/app/build.gradle.kts").read_text(
+        encoding="utf-8"
+    )
+    ios = (ROOT / "mobile/ios/Keon/Info.plist").read_text(encoding="utf-8")
+    android_manifest = (
+        ROOT / "mobile/android/app/src/main/AndroidManifest.xml"
+    ).read_text(encoding="utf-8")
+
+    assert 'applicationId = "com.keon.ai.x.dark"' in android
+    assert "<string>com.keon.ai.x.dark</string>" in ios
+    assert 'android:label="KeonXAI"' in android_manifest
