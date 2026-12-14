@@ -104,8 +104,8 @@ struct PermissionConsentView: View {
             }
             request.httpBody = try JSONEncoder().encode(ChatRequest(messages: outgoingMessages))
 
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let httpResponse = response as? HTTPURLResponse else {
+            let (data, urlResponse) = try await URLSession.shared.data(for: request)
+            guard let httpResponse = urlResponse as? HTTPURLResponse else {
                 throw ChatClientError.invalidResponse
             }
             guard (200...299).contains(httpResponse.statusCode) else {
@@ -116,7 +116,7 @@ struct PermissionConsentView: View {
             }
             let chatResponse = try JSONDecoder().decode(ChatResponse.self, from: data)
             messages.append(ChatMessage(role: "assistant", content: chatResponse.reply))
-            response = chatResponse.reply
+            self.response = chatResponse.reply
         } catch {
             messages.removeLast()
             response = error.localizedDescription
